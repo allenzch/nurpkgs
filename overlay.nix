@@ -1,11 +1,10 @@
-self: super:
+final: prev:
 {
-  python3 = super.python3.override {
-    self = self.python3;
-    packageOverrides = final: prev: {
-      block2 = final.callPackage ./pkgs/block2 { };
-      primme = final.callPackage ./pkgs/primme { };
-      plum-dispatch = final.callPackage ./pkgs/plum-dispatch { };
-    };
-  };
+  pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+    (pyfinal: pyprev: {
+      block2 = pyfinal.callPackage ./pkgs/block2 { };
+      primme = pyfinal.callPackage ./pkgs/primme { };
+      plum-dispatch = pyfinal.callPackage ./pkgs/plum-dispatch { };
+    })
+  ];
 }
